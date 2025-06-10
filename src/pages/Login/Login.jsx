@@ -1,5 +1,5 @@
 import React, { use, useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../../contex/AuthContex/AuthContext";
 import Swal from "sweetalert2";
 import SocialLogin from "../../shared/SocialLogin";
@@ -8,6 +8,9 @@ const Login = () => {
   const navigate = useNavigate()
   const {signInUser} = use(AuthContext)
     const [errorMsg, setErrorMsg] = useState("");
+  const location = useLocation();
+
+  const from = location.state?.from?.pathname || '/';
 
 
   const handleLognIn = e => {
@@ -31,7 +34,9 @@ const Login = () => {
           showConfirmButton: false,
         });
         form.reset();
-        navigate("/");
+        // navigate("/");
+        navigate(from, { replace: true });
+
       })
       .catch((error) => {
         console.error(error);

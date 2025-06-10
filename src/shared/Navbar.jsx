@@ -34,8 +34,54 @@ const Navbar = () => {
       >
         Upcoming Events
       </NavLink>
+
+    {user && (
+      <div className="dropdown dropdown-hover">
+        <label tabIndex={0} className="btn btn-ghost p-0 m-0">
+          <NavLink
+            to="/profile"
+            style={({ isActive }) => (isActive ? activeStyle : undefined)}
+            className="px-4"
+          >
+            Profile
+          </NavLink>
+        </label>
+        <ul
+          tabIndex={0}
+          className="dropdown-content menu p-2 shadow bg-base-100 rounded-box w-52 mt-2 z-[1]"
+        >
+          <li>
+            <NavLink
+              to="/createEvents"
+              style={({ isActive }) => (isActive ? activeStyle : undefined)}
+            >
+              Create Event
+            </NavLink>
+          </li>
+          <li>
+            <NavLink
+              to="/manageEvents"
+              style={({ isActive }) => (isActive ? activeStyle : undefined)}
+            >
+              Manage Events
+            </NavLink>
+          </li>
+          <li>
+            <NavLink
+              to="/joinedEvents"
+              style={({ isActive }) => (isActive ? activeStyle : undefined)}
+            >
+              Joined Events
+            </NavLink>
+          </li>
+        </ul>
+      </div>
+    )}
     </>
   );
+
+  
+
   return (
     <div className="navbar bg-base-100 shadow-sm">
       <div className="navbar-start">
