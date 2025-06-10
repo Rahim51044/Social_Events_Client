@@ -1,71 +1,110 @@
-import React, { use } from 'react';
-import { NavLink } from 'react-router';
-import { AuthContext } from '../contex/AuthContex/AuthContext';
-
+import React, { use } from "react";
+import { NavLink } from "react-router";
+import { AuthContext } from "../contex/AuthContex/AuthContext";
 
 const Navbar = () => {
-  const {user, signOutUser} = use(AuthContext);
+  const { user, signOutUser } = use(AuthContext);
 
-  const handleSignOut = () =>{
+  const handleSignOut = () => {
     signOutUser()
-    .then(()=>{
-      console.log('sign out user');
-    })
-    .catch(error=>{
-      console.log(error);
-    })
-  }
+      .then(() => {
+        console.log("sign out user");
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
 
   const activeStyle = {
-  textDecoration: 'underline',
-  color: 'red',
-};
+    textDecoration: "underline",
+    color: "red",
+  };
 
-    const links = <>
-    <NavLink to='/' style={({ isActive }) =>
-          isActive ? activeStyle : undefined
-        }>Home</NavLink>
-    <NavLink to='/upcomingEvents' style={({ isActive }) =>
-          isActive ? activeStyle : undefined
-        }>Upcoming Events</NavLink>
+  const links = (
+    <>
+      <NavLink
+        to="/"
+        style={({ isActive }) => (isActive ? activeStyle : undefined)}
+      >
+        Home
+      </NavLink>
+      <NavLink
+        to="/upcomingEvents"
+        style={({ isActive }) => (isActive ? activeStyle : undefined)}
+      >
+        Upcoming Events
+      </NavLink>
     </>
-    return (
-        <div className="navbar bg-base-100 shadow-sm">
-  <div className="navbar-start">
-    <div className="dropdown">
-      <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
-        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h8m-8 6h16" /> </svg>
+  );
+  return (
+    <div className="navbar bg-base-100 shadow-sm">
+      <div className="navbar-start">
+        <div className="dropdown">
+          <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-5 w-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              {" "}
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                d="M4 6h16M4 12h8m-8 6h16"
+              />{" "}
+            </svg>
+          </div>
+          <ul
+            tabIndex={0}
+            className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow gap-y-2 "
+          >
+            {links}
+          </ul>
+        </div>
+        <a className="btn btn-ghost text-xl">Social Events</a>
       </div>
-      <ul
-        tabIndex={0}
-        className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow gap-y-2 ">
-        {links}
-      </ul>
+      <div className="navbar-center hidden lg:flex">
+        <ul className="menu menu-horizontal px-1 gap-x-4">{links}</ul>
+      </div>
+      <div className="navbar-end">
+        {user ? (
+          <>
+              <div className="flex items-center gap-2">
+                <img
+                  src={user.photoURL || 'https://i.ibb.co/0ZCv0p5/default-user.png'}
+                  alt="User"
+                  className="w-8 h-8 rounded-full border"
+                  title={user?.displayName || 'Anonymous'}
+                />
+                <button onClick={handleSignOut} className="btn btn-sm">
+                  Logout
+                </button>
+              </div>
+            </>
+        ) : (
+          <>
+            <NavLink
+              className="btn"
+              style={({ isActive }) => (isActive ? activeStyle : undefined)}
+              to="/login"
+            >
+              Login
+            </NavLink>
+            <NavLink
+              className="btn"
+              style={({ isActive }) => (isActive ? activeStyle : undefined)}
+              to="/register"
+            >
+              Register
+            </NavLink>
+          </>
+        )}
+      </div>
     </div>
-    <a className="btn btn-ghost text-xl">Social Events</a>
-  </div>
-  <div className="navbar-center hidden lg:flex">
-    <ul className="menu menu-horizontal px-1 gap-x-4">
-      {links}
-    </ul>
-  </div>
-  <div className="navbar-end">
-    {
-      user ? <button onClick={handleSignOut} className='btn'>Log Out</button> :
-      <>
-      <NavLink className='btn' style={({ isActive }) =>
-          isActive ? activeStyle : undefined
-        } to='/login'>Login</NavLink>
-      <NavLink className='btn' style={({ isActive }) =>
-          isActive ? activeStyle : undefined
-        } to='/register'>Register</NavLink>
-      </>
-    }
-    
-  </div>
-</div>
-    );
+  );
 };
 
 export default Navbar;
-
