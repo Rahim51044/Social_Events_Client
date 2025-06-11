@@ -15,7 +15,7 @@
 
 import React, { useEffect, useState } from 'react';
 
-const JoinEventApplications = ({ joinEventApplicationsPromise }) => {
+const JoinEventApplicaitons = ({ joinEventApplicationsPromise }) => {
     const [joinEvent, setJoinEvent] = useState([]);
 
     useEffect(() => {
@@ -36,6 +36,7 @@ const JoinEventApplications = ({ joinEventApplicationsPromise }) => {
                         <th className="px-4 py-3 border-b">Event Image</th>
                         <th className="px-4 py-3 border-b">Event Name</th>
                         <th className="px-4 py-3 border-b">Event Location</th>
+                        <th className="px-4 py-3 border-b">Event Date</th>
                         <th className="px-4 py-3 border-b">Email</th>
                         <th className="px-4 py-3 border-b">Applicant Name</th>
                         <th className="px-4 py-3 border-b">Mobile</th>
@@ -54,6 +55,7 @@ const JoinEventApplications = ({ joinEventApplicationsPromise }) => {
                             </td>
                             <td className="px-4 py-3 border-b">{app.title}</td>
                             <td className="px-4 py-3 border-b">{app.location}</td>
+                            <td className="px-4 py-3 border-b">{app.date}</td>
                             <td className="px-4 py-3 border-b">{app.email}</td>
                             <td className="px-4 py-3 border-b">{app.name}</td>
                             <td className="px-4 py-3 border-b">{app.mobile}</td>
@@ -66,4 +68,4 @@ const JoinEventApplications = ({ joinEventApplicationsPromise }) => {
     );
 };
 
-export default JoinEventApplications;
+export default JoinEventApplicaitons;

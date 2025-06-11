@@ -45,7 +45,7 @@ const CreateEvents = () => {
 
     try {
       // replace with your actual API endpoint or Firebase logic
-      const res = await fetch('/api/events', {
+      const res = await fetch('http://localhost:3000/events', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(newEvent),
@@ -149,7 +149,7 @@ const CreateEvents = () => {
         className="input input-bordered w-full"
         placeholderText="Select Event Date"
         minDate={new Date()}
-        dateFormat="yyyy-MM-dd"
+        dateFormat="yy-MM-dd"
         id="date"
         required
       />
