@@ -1,9 +1,19 @@
-import React from 'react';
+import React, { Suspense } from 'react';
+import JoinEventApplicaitons from '../JoinEventApplicaitons';
+import useAuth from '../../hooks/useAuth';
+import { joinEventApplicationsPromise } from '../../hooks/JoinEventAppAPi';
+
+
 
 const JoinedEvents = () => {
+    const {user} = useAuth()
     return (
         <div>
-            JoinedEvents
+            <Suspense fallback={'loading...'}>
+                <JoinEventApplicaitons
+            joinEventApplicationsPromise={joinEventApplicationsPromise(user.email)}
+            ></JoinEventApplicaitons>
+            </Suspense>
         </div>
     );
 };
