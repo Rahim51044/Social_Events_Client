@@ -13,6 +13,7 @@ import ManageEvents from "../pages/Profile/ManageEvents";
 import JoinedEvents from "../pages/Profile/JoinedEvents";
 import EventDetails from "../pages/EventDetails";
 import JoinEvent from "../pages/UpcomingEvents/JoinEvent";
+import UpdateEventPage from "../pages/UpdateEventPage";
 
 
 const router = createBrowserRouter([
@@ -45,6 +46,10 @@ const router = createBrowserRouter([
         element: <PrivateRoute><CreateEvents></CreateEvents></PrivateRoute>
       },
       {
+        path: 'createEvents/:id',
+        element: <PrivateRoute><CreateEvents></CreateEvents></PrivateRoute>
+      },
+      {
         path: 'manageEvents',
         element: <PrivateRoute><ManageEvents></ManageEvents></PrivateRoute>
       },
@@ -61,6 +66,13 @@ const router = createBrowserRouter([
         path: 'joinEvent/:id',
         element: <PrivateRoute><JoinEvent></JoinEvent></PrivateRoute>
       },
+      {
+        path: 'updateEventPage/:id',
+        element: <PrivateRoute><UpdateEventPage></UpdateEventPage></PrivateRoute>,
+        loader: ({params}) => fetch(`http://localhost:3000/events/${params.id}`)
+
+      },
+
       
     ]
   },

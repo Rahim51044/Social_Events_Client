@@ -44,7 +44,6 @@ const CreateEvents = () => {
     };
 
     try {
-      // replace with your actual API endpoint or Firebase logic
       const res = await fetch('http://localhost:3000/events', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -110,6 +109,7 @@ const CreateEvents = () => {
         <option value="Cleanup">Cleanup</option>
         <option value="Plantation">Plantation</option>
         <option value="Donation">Donation</option>
+        <option value="Workshop">Workshop</option>
       </select>
     </div>
 
