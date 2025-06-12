@@ -105,6 +105,7 @@ const CreateEvents = () => {
         className="select select-bordered w-full"
         value={eventData.type}
         onChange={handleChange}
+        required
       >
         <option value="Cleanup">Cleanup</option>
         <option value="Plantation">Plantation</option>
