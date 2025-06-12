@@ -110,7 +110,16 @@ const Navbar = () => {
             {links}
           </ul>
         </div>
-        <a className="btn btn-ghost text-xl">Social Events</a>
+   <div className="flex items-center">
+  <img
+    src="https://cdn3.vectorstock.com/i/1000x1000/85/92/social-events-blue-concept-icon-vector-40508592.jpg"
+    alt="Logo"
+    className="w-10 h-10 object-contain"
+  />
+  <a className="btn btn-ghost text-xl">Social Events</a>
+</div>
+
+
       </div>
       <div className="navbar-center hidden lg:flex">
         <ul className="menu menu-horizontal px-1 gap-x-4">{links}</ul>

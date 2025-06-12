@@ -68,7 +68,7 @@ const GallerySection = () => {
   return (
     <div>
       {/* ✅ Gallery Section with Hover Captions */}
-      <section className="max-w-6xl mx-auto px-4">
+      <section className="border-2 rounded-3xl mx-auto p-4 my-10">
         <h2 className="text-3xl font-bold text-center mb-6">Event Moment Gallery</h2>
         <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-3 gap-4">
           {images.map((image, i) => (
