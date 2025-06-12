@@ -11,7 +11,7 @@ const NewsLetterSection = () => {
           <input
             type="email"
             placeholder="Enter your email"
-            className="p-3 rounded-lg w-full text-black"
+            className="p-3 rounded-lg w-full bg-white text-black"
           />
           <button
             type="submit"
