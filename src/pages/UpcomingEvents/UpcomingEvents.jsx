@@ -111,6 +111,7 @@ const UpcomingEvents = () => {
           <option value="Cleanup">Cleanup</option>
           <option value="Plantation">Plantation</option>
           <option value="Donation">Donation</option>
+          <option value="Workshop">Workshop</option>
         </select>
 
         {/* <button type="submit" className="btn btn-primary w-full sm:w-auto">Search</button> */}
