@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 
 const Footer = () => {
   return (
-    <footer className="bg-gray-900 text-gray-200 py-10 mt-10 mx-10">
+    <footer className="bg-gray-900 text-gray-200 py-10 mt-10 mb-5 mx-10">
       <div className="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8">
 
         {/* 🔵 Logo + Site Name */}

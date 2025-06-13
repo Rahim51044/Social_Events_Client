@@ -88,7 +88,7 @@ const UpcomingEvents = () => {
   };
 
   return (
-    <div className="p-6 max-w-6xl mx-auto">
+    <div className="p-6 max-w-6xl mx-auto bg-gray-800 mt-5">
       {/* 🔍 Search and Filter */}
       <form onSubmit={handleSearch} className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
         <input

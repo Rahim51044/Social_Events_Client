@@ -17,7 +17,7 @@ const FeatureEvents = ({ eventsPromise }) => {
     return (
         <div>
             <h1 className="text-4xl font-bold text-center py-5 text-green-500">All Social Event</h1>
-            <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2'>
+            <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2  mx-auto'>
                 {events.map(event=><EventsCard key={event._id} event={event}></EventsCard>)}
             </div>
         </div>

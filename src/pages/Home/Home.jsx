@@ -5,11 +5,15 @@ import FeatureSection from './FeatureSection';
 import BannerSection from './BannerSection';
 import GallerySection from './GallerySection';
 import NewsLetterSection from './NewsLetterSection';
+import ThemeToggle from '../../ThemeToggle';
 
 const Home = () => {
     const eventsPromise = fetch('http://localhost:3000/events').then(res=>res.json())
     return (
-        <div className='mx-10 max-auto py-10'>
+        <div className='mx-10 max-auto py-10 '>
+
+        <ThemeToggle></ThemeToggle>
+    
             <BannerSection></BannerSection>
             <FeatureSection></FeatureSection>
             <FeatureEvents eventsPromise={eventsPromise}></FeatureEvents>

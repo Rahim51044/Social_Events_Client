@@ -83,7 +83,7 @@ const Navbar = () => {
   
 
   return (
-    <div className="navbar bg-base-100 shadow-sm">
+    <div className="navbar bg-gray-400 shadow-sm">
       <div className="navbar-start">
         <div className="dropdown">
           <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -116,7 +116,7 @@ const Navbar = () => {
     alt="Logo"
     className="w-10 h-10 object-contain"
   />
-  <a className="btn btn-ghost text-xl">Social Events</a>
+  <a className="btn btn-ghost text-xl text-black">Social Events</a>
 </div>
 
 

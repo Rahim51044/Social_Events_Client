@@ -3,10 +3,11 @@ import React from 'react';
 import { motion } from "motion/react"
 import event1 from '../../assets/event1.png'
 import event2 from '../../assets/event2.jpg'
+import { Link } from 'react-router';
 
 const BannerSection = () => {
   return (
-    <div className="hero bg-base-200 min-h-screen mb-10">
+    <div className="hero bg-gray-700 min-h-screen mb-10">
   <div className="hero-content flex-col lg:flex-row-reverse">
     <div className='flex-1'>
       <motion.img
@@ -39,7 +40,7 @@ const BannerSection = () => {
       className="py-6 text-4xl font-bold">
         Connect with local communities and impactful experiences
       </motion.p>
-      <button className="btn btn-primary">Get Started</button>
+      <Link to="upcomingEvents"><button className="btn btn-primary">Get Started</button></Link>
     </div>
   </div>
 </div>
