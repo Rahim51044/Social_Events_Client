@@ -28,7 +28,7 @@ const JoinEvent = () => {
             facebook
         }
 
-        axios.post('http://localhost:3000/joinApplications', joinApplication)
+        axios.post('https://social-events-server.vercel.app/joinApplications', joinApplication)
         .then(res=>{
             console.log(res.data);
             if(res.data.insertedId){

@@ -1,15 +1,4 @@
-// import React, { use } from 'react';
 
-// const JoinEventApplicaitons = ({joinEventApplicationsPromise}) => {
-//     const joinEvent = use(joinEventApplicationsPromise)
-//     return (
-//         <div>
-//             <h1 className="text-3xl">Total Join: {joinEvent.length}</h1>
-//         </div>
-//     );
-// };
-
-// export default JoinEventApplicaitons;
 
 
 

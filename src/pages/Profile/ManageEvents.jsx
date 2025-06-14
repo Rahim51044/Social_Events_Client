@@ -5,11 +5,12 @@ import { eventsCreatedByEmail } from '../../hooks/eventsApi';
 
 const ManageEvents = () => {
     const {user} = useAuth();
+    console.log('token in the contex', user.accessToken);
     return (
         <div>
             <Suspense>
                 <ManageEventList
-                eventsCreatedByEmail={eventsCreatedByEmail(user.email)}
+                eventsCreatedByEmail={eventsCreatedByEmail(user.email, user.accessToken)}
                 ></ManageEventList>
             </Suspense>
             

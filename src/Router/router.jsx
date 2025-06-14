@@ -14,6 +14,7 @@ import JoinedEvents from "../pages/Profile/JoinedEvents";
 import EventDetails from "../pages/EventDetails";
 import JoinEvent from "../pages/UpcomingEvents/JoinEvent";
 import UpdateEventPage from "../pages/UpdateEventPage";
+import ErrorPage from "../ErrorPage";
 
 
 const router = createBrowserRouter([
@@ -60,7 +61,7 @@ const router = createBrowserRouter([
       {
         path: '/events/:id',
         element: <PrivateRoute><EventDetails></EventDetails></PrivateRoute>,
-        loader: ({params}) => fetch(`http://localhost:3000/events/${params.id}`)
+        loader: ({params}) => fetch(`https://social-events-server.vercel.app/events/${params.id}`)
       },
       {
         path: 'joinEvent/:id',
@@ -69,9 +70,12 @@ const router = createBrowserRouter([
       {
         path: 'updateEventPage/:id',
         element: <PrivateRoute><UpdateEventPage></UpdateEventPage></PrivateRoute>,
-        loader: ({params}) => fetch(`http://localhost:3000/events/${params.id}`)
-
+        loader: ({params}) => fetch(`https://social-events-server.vercel.app/events/${params.id}`)
       },
+      {
+            path: '*',
+            element: <ErrorPage></ErrorPage>
+        }
 
       
     ]

@@ -35,52 +35,50 @@ const Navbar = () => {
         Upcoming Events
       </NavLink>
 
-    {user && (
-      <div className="dropdown dropdown-hover">
-        <label tabIndex={0} className="btn btn-ghost p-0 m-0">
-          <NavLink
-            to="/profile"
-            style={({ isActive }) => (isActive ? activeStyle : undefined)}
-            className="px-4"
+      {user && (
+        <div className="dropdown dropdown-hover">
+          <label tabIndex={0} className="btn btn-ghost p-0 m-0">
+            <NavLink
+              to="/profile"
+              style={({ isActive }) => (isActive ? activeStyle : undefined)}
+              className="px-4"
+            >
+              Profile
+            </NavLink>
+          </label>
+          <ul
+            tabIndex={0}
+            className="dropdown-content menu p-2 shadow bg-base-100 rounded-box w-52 mt-2 z-[1]"
           >
-            Profile
-          </NavLink>
-        </label>
-        <ul
-          tabIndex={0}
-          className="dropdown-content menu p-2 shadow bg-base-100 rounded-box w-52 mt-2 z-[1]"
-        >
-          <li>
-            <NavLink
-              to="/createEvents"
-              style={({ isActive }) => (isActive ? activeStyle : undefined)}
-            >
-              Create Event
-            </NavLink>
-          </li>
-          <li>
-            <NavLink
-              to="/manageEvents"
-              style={({ isActive }) => (isActive ? activeStyle : undefined)}
-            >
-              Manage Events
-            </NavLink>
-          </li>
-          <li>
-            <NavLink
-              to="/joinedEvents"
-              style={({ isActive }) => (isActive ? activeStyle : undefined)}
-            >
-              Joined Events
-            </NavLink>
-          </li>
-        </ul>
-      </div>
-    )}
+            <li>
+              <NavLink
+                to="/createEvents"
+                style={({ isActive }) => (isActive ? activeStyle : undefined)}
+              >
+                Create Event
+              </NavLink>
+            </li>
+            <li>
+              <NavLink
+                to="/manageEvents"
+                style={({ isActive }) => (isActive ? activeStyle : undefined)}
+              >
+                Manage Events
+              </NavLink>
+            </li>
+            <li>
+              <NavLink
+                to="/joinedEvents"
+                style={({ isActive }) => (isActive ? activeStyle : undefined)}
+              >
+                Joined Events
+              </NavLink>
+            </li>
+          </ul>
+        </div>
+      )}
     </>
   );
-
-  
 
   return (
     <div className="navbar bg-gray-400 shadow-sm">
@@ -110,16 +108,14 @@ const Navbar = () => {
             {links}
           </ul>
         </div>
-   <div className="flex items-center">
-  <img
-    src="https://cdn3.vectorstock.com/i/1000x1000/85/92/social-events-blue-concept-icon-vector-40508592.jpg"
-    alt="Logo"
-    className="w-10 h-10 object-contain"
-  />
-  <a className="btn btn-ghost text-xl text-black">Social Events</a>
-</div>
-
-
+        <div className="flex items-center">
+          <img
+            src="https://cdn3.vectorstock.com/i/1000x1000/85/92/social-events-blue-concept-icon-vector-40508592.jpg"
+            alt="Logo"
+            className="w-10 h-10 object-contain"
+          />
+          <a className="btn btn-ghost text-xl text-black">Social Events</a>
+        </div>
       </div>
       <div className="navbar-center hidden lg:flex">
         <ul className="menu menu-horizontal px-1 gap-x-4">{links}</ul>
@@ -127,18 +123,20 @@ const Navbar = () => {
       <div className="navbar-end">
         {user ? (
           <>
-              <div className="flex items-center gap-2">
-                <img
-                  src={user.photoURL || 'https://i.ibb.co/0ZCv0p5/default-user.png'}
-                  alt="User"
-                  className="w-8 h-8 rounded-full border"
-                  title={user?.displayName || 'Anonymous'}
-                />
-                <button onClick={handleSignOut} className="btn btn-sm">
-                  Logout
-                </button>
-              </div>
-            </>
+            <div className="flex items-center gap-2">
+              <img
+                src={
+                  user.photoURL || "https://i.ibb.co/0ZCv0p5/default-user.png"
+                }
+                alt="User"
+                className="w-8 h-8 rounded-full border"
+                title={user?.displayName || "Anonymous"}
+              />
+              <button onClick={handleSignOut} className="btn btn-sm">
+                Logout
+              </button>
+            </div>
+          </>
         ) : (
           <>
             <NavLink

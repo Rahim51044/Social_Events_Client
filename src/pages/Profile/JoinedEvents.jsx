@@ -11,7 +11,7 @@ const JoinedEvents = () => {
         <div>
             <Suspense fallback={'loading...'}>
                 <JoinEventApplicaitons
-            joinEventApplicationsPromise={joinEventApplicationsPromise(user.email)}
+            joinEventApplicationsPromise={joinEventApplicationsPromise(user.email, user.accessToken)}
             ></JoinEventApplicaitons>
             </Suspense>
         </div>

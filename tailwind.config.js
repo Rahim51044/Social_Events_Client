@@ -1,23 +1,3 @@
-// module.exports = {
-//   content: ["./src/**/*.{js,ts,jsx,tsx}"],
-//   theme: {
-//     extend: {},
-//   },
-//   plugins: [require("daisyui")],
-// }
-
-
-
-// module.exports = {
-//   content: ["./src/**/*.{js,ts,jsx,tsx}"],
-//   theme: {
-//     extend: {},
-//   },
-//   plugins: [require("daisyui")],
-// }
-
-
-
 
 // tailwind.config.js
 module.exports = {

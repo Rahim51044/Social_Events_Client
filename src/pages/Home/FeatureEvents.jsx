@@ -3,16 +3,24 @@ import EventsCard from '../../shared/EventsCard';
 
 const FeatureEvents = ({ eventsPromise }) => {
     const [events, setEvents] = useState([]);
+        const [loading, setLoading] = useState(true);
+
 
     useEffect(() => {
         eventsPromise
             .then(data => {
                 setEvents(data);
+                setLoading(false);
             })
             .catch(error => {
                 console.error("Failed to load events:", error);
+                setLoading(false);
             });
     }, [eventsPromise]);
+
+     if (loading) {
+        return <p className='text-center text-xl'>Loading...</p>;
+    }
 
     return (
         <div>

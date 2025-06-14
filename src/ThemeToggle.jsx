@@ -1,24 +1,3 @@
-// import { useState } from "react";
-
-// const ThemeToggle = () => {
-//   const [theme, setTheme] = useState("light");
-
-//   const toggleTheme = () => {
-//     const newTheme = theme === "light" ? "dark" : "blue";
-//     setTheme(newTheme);
-//     document.documentElement.setAttribute("data-theme", newTheme);
-//   };
-
-//   return (
-//     <button onClick={toggleTheme} className="btn btn-outline flex mx-auto">
-//       Toggle {theme === "light" ? "Dark" : "Light"} Mode
-//     </button>
-//   );
-// };
-
-// export default ThemeToggle;
-
-
 
 import { useEffect, useState } from "react";
 

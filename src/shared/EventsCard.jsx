@@ -32,7 +32,7 @@ const EventsCard = ({event}) => {
                 </span>
             </div>
             <div className='py-5'>
-                <Link to={`/events/${_id}`}><button className='btn btn-primary w-full'>Event Details</button></Link>
+                <Link to={`/events/${_id}`}><button className='btn btn-primary w-full'>Event details</button></Link>
             </div>
         </div>
         </div>
