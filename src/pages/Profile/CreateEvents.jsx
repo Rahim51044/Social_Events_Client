@@ -3,6 +3,7 @@ import { useNavigate } from "react-router";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { AuthContext } from "../../contex/AuthContex/AuthContext";
+import Swal from "sweetalert2";
 
 const CreateEvents = () => {
   const { user } = use(AuthContext);
@@ -55,6 +56,13 @@ const CreateEvents = () => {
       if (res.ok) {
         setSuccessMsg("Event created successfully!");
         setTimeout(() => navigate("/upcomingEvents"), 1500);
+        Swal.fire({
+  position: "top-end",
+  icon: "success",
+  title: "Event created successfully!",
+  showConfirmButton: false,
+  timer: 1500
+});
       } else {
         setError("Failed to create event");
       }
