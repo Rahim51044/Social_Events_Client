@@ -21,12 +21,12 @@ const EventsCard = ({event}) => {
                 <div className="text-sm text-gray-500 dark:text-gray-400 mb-1">
                     📍 <span className="font-medium">{event.location}</span>
                 </div>
-                <div className="text-sm text-gray-500 dark:text-gray-400 mb-1">
+                {/* <div className="text-sm text-gray-500 dark:text-gray-400 mb-1">
                     🗓️ <span className="font-medium">{event.date}</span>
                 </div>
                 <div className="text-sm text-gray-500 dark:text-gray-400 mb-3">
                     📧 <span className="font-medium">{event.email}</span>
-                </div>
+                </div> */}
                 <span className="inline-block px-3 py-1 text-sm font-semibold text-white bg-blue-600 rounded-full">
                     {event.type}
                 </span>

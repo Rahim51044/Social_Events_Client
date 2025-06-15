@@ -9,7 +9,7 @@ const FeatureSection = () => {
         <div className="grid md:grid-cols-3 gap-8">
           <div className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow hover:shadow-lg transition">
             <h3 className="text-xl font-semibold mb-2">Easy Event Creation</h3>
-            <p>Create and manage your events in just a few clicks.</p>
+            <p>Create and manage manage your events in just a few clicks.</p>
             <Link to={`/createEvents/`}>
             <button className='btn btn-primary w-full'>Create Event</button>
           </Link>

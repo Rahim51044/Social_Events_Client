@@ -96,9 +96,9 @@ const UpcomingEvents = () => {
                 <strong>Date:</strong>{" "}
                 {new Date(event.date).toLocaleDateString()}
               </p>
-              <p>
+              {/* <p>
                 <strong>Email:</strong> {event.email}
-              </p>
+              </p> */}
               <div className="card-actions justify-end">
                 <span className="badge badge-primary">{event.type}</span>
               </div>
