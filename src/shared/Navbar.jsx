@@ -293,30 +293,65 @@ const Navbar = () => {
       </div>
 
       {/* Navbar End */}
-      <div className="navbar-end">
-        {user ? (
-          <div className="flex items-center gap-2">
+     {/* Navbar End */}
+<div className="navbar-end">
+  {user ? (
+    <div className="flex items-center gap-3">
+      {/* Dropdown for profile actions */}
+      <div className="dropdown dropdown-end">
+        <div
+          tabIndex={0}
+          role="button"
+          className="btn btn-ghost btn-circle avatar"
+        >
+          <div className="w-10 rounded-full border">
             <img
               src={user.photoURL || "https://i.ibb.co/0ZCv0p5/default-user.png"}
               alt="User"
-              className="w-8 h-8 rounded-full border"
               title={user?.displayName || "Anonymous"}
             />
-            <button onClick={handleSignOut} className="btn btn-sm">
-              Logout
-            </button>
           </div>
-        ) : (
-          <>
-            <NavLink className="btn" style={({ isActive }) => (isActive ? activeStyle : undefined)} to="/login">
-              Login
+        </div>
+        <ul
+          tabIndex={0}
+          className="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 rounded-box w-52"
+        >
+          <li>
+            <NavLink to="/createEvents" style={({ isActive }) => (isActive ? activeStyle : undefined)}>
+              Create Event
             </NavLink>
-            <NavLink className="btn" style={({ isActive }) => (isActive ? activeStyle : undefined)} to="/register">
-              Register
+          </li>
+          <li>
+            <NavLink to="/manageEvents" style={({ isActive }) => (isActive ? activeStyle : undefined)}>
+              Manage Events
             </NavLink>
-          </>
-        )}
+          </li>
+          <li>
+            <NavLink to="/joinedEvents" style={({ isActive }) => (isActive ? activeStyle : undefined)}>
+              Joined Events
+            </NavLink>
+          </li>
+        </ul>
       </div>
+
+      {/* Logout button beside avatar */}
+      <button onClick={handleSignOut} className="btn btn-sm">
+        Logout
+      </button>
+    </div>
+  ) : (
+    <>
+      <NavLink className="btn" style={({ isActive }) => (isActive ? activeStyle : undefined)} to="/login">
+        Login
+      </NavLink>
+      <NavLink className="btn" style={({ isActive }) => (isActive ? activeStyle : undefined)} to="/register">
+        Register
+      </NavLink>
+    </>
+  )}
+</div>
+
+
     </div>
   );
 };
